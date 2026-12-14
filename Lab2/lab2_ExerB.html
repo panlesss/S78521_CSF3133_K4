@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Course Feedback</title>
+</head>
+<body>
+<!--
+List of errors found in the given code:
+Error 1 (Line 10): <header> is closed with </head> instead of </header>
+Error 2 (Line 20): <td>Rating</td> in the header row should be <th>Rating</th>
+Error 3 (Line 26): the Week 1 row is not closed (missing </tr> before the next <tr>)
+Error 4 (Line 28): colspan="3" is wrong, the table only has 3 columns and the row already has a Week cell, so the Topic cell must not span and a Rating cell is missing
+Error 5 (Line 32): <td>Semantic HTML is not closed (missing </td> before the next <td>)
+Error 6 (Line 39-40): label for="name" does not match the input id="fullname"
+Error 7 (Line 41): <label> with no for attribute and no input, should be plain text such as <strong>
+Error 8 (Line 42 and 44): radio buttons have different name values (good and poor), so both can be selected. They must share one name
+Error 9 (Line 47): label for="labs" does not match the checkbox id="lab"
+Error 10 (Line 49): closing tag written as </from> instead of </form>
+Error 11 (Line 52): &copy is missing the semicolon, should be &copy;
+-->
+
+<!-- HEADER: page title -->
+<header>
+<h1>CSF3133 Course Feedback</h1>
+</header>
+
+<!-- NAVIGATION: internal links (a link to the new comments section is added) -->
+<nav>
+<a href="#results">Results</a> | <a href="#form">Feedback Form</a> |
+<a href="#comments">Student Comments</a>
+</nav>
+<hr>
+
+<!-- SECTION 1: FEEDBACK SUMMARY TABLE -->
+<section id="results">
+<h2>Feedback Summary</h2>
+<table border="1">
+<tr>
+<th>Week</th>
+<th>Topic</th>
+<th>Rating</th>
+</tr>
+<tr>
+<td>1</td>
+<td>Introduction to HTML</td>
+<td>4.5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Tables and Forms</td>
+<td>4.2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Semantic HTML</td>
+<td>4.0</td>
+</tr>
+<!-- NEW: Week 4 and Week 5 share the topic "Mini Project", so rowspan="2" is used -->
+<tr>
+<td>4</td>
+<td rowspan="2">Mini Project</td>
+<td>4.3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>4.4</td>
+</tr>
+<!-- NEW: average row, colspan="2" covers the Week and Topic columns -->
+<tr>
+<td colspan="2">Average Rating</td>
+<td>4.3</td>
+</tr>
+</table>
+</section>
+<hr>
+
+<!-- SECTION 2: FEEDBACK FORM -->
+<section id="form">
+<h2>Give Your Feedback</h2>
+<form action="submit_feedback.php" method="post">
+
+<!-- Name input: label for matches the input id -->
+<label for="fullname">Name:</label>
+<input type="text" id="fullname" name="name"><br><br>
+
+<!-- NEW: e-mail input with matching label -->
+<label for="email">E-mail:</label>
+<input type="email" id="email" name="email"><br><br>
+
+<!-- Radio buttons: all share name="rating" so they work as one group (Average is new) -->
+<strong>Overall rating:</strong><br>
+<input type="radio" id="good" name="rating" value="good">
+<label for="good">Good</label>
+<input type="radio" id="average" name="rating" value="average">
+<label for="average">Average</label>
+<input type="radio" id="poor" name="rating" value="poor">
+<label for="poor">Poor</label><br><br>
+
+<!-- Checkbox: attended all labs (label for now matches id) -->
+<input type="checkbox" id="lab" name="lab" value="yes">
+<label for="lab">I attended all labs</label><br><br>
+
+<!-- NEW: group of checkboxes for extra practice topics -->
+<strong>Topics I want more practice on:</strong><br>
+<input type="checkbox" id="topic1" name="topic1" value="tables">
+<label for="topic1">Tables</label><br>
+<input type="checkbox" id="topic2" name="topic2" value="forms">
+<label for="topic2">Forms</label><br>
+<input type="checkbox" id="topic3" name="topic3" value="semantic">
+<label for="topic3">Semantic HTML</label><br><br>
+
+<!-- NEW: drop-down list for section or group -->
+<label for="group">Section / Group:</label>
+<select id="group" name="group">
+<option value="">-- Select group --</option>
+<option value="group1">Group 1</option>
+<option value="group2">Group 2</option>
+<option value="group3">Group 3</option>
+</select><br><br>
+
+<input type="submit" value="Submit">
+</form>
+</section>
+<hr>
+
+<!-- NEW SECTION 3: STUDENT COMMENTS (two articles) -->
+<section id="comments">
+<h2>Student Comments</h2>
+
+<!-- Article 1 -->
+<article>
+<h3>Aina</h3>
+<p>The labs were very helpful and the examples were easy to follow.</p>
+</article>
+
+<!-- Article 2 -->
+<article>
+<h3>Faris</h3>
+<p>I would like more practice on forms before the mini project.</p>
+</article>
+</section>
+<hr>
+
+<!-- FOOTER: copyright -->
+<footer>
+<p>Copyright &copy; 2026 CSF3133</p>
+</footer>
+
+</body>
+</html>
