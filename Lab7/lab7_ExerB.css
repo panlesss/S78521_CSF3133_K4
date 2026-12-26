@@ -1,0 +1,247 @@
+/* ===== General page styles ===== */
+html {
+    scroll-behavior: smooth;           /* smooth scrolling for the navigation links */
+}
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    color: #2c3e50;
+    background-color: #f7f9fb;
+}
+section {
+    padding: 25px 30px;
+}
+
+/* ===== Side navigation: fixed on the left ===== */
+.sidenav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 160px;
+    height: 100%;
+    background-color: #12263f;
+    padding-top: 20px;
+    z-index: 10;
+}
+.sidenav a {
+    display: block;
+    padding: 12px 20px;
+    color: white;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+.sidenav a:hover {                     /* hover effect */
+    background-color: #f39c12;
+    color: #12263f;
+}
+
+/* ===== Page wrapper: left margin equals the nav width so nothing is covered ===== */
+.page {
+    margin-left: 160px;
+}
+
+/* ===== 1. Banner with transparent image text ===== */
+.banner {
+    position: relative;                /* the overlay is positioned inside the banner */
+}
+.banner img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    display: block;
+}
+.overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);  /* centre of the image */
+    background-color: rgba(0, 0, 0, 0.55);   /* semi-transparent background */
+    color: white;
+    padding: 20px 40px;
+    text-align: center;
+}
+.overlay h1 {
+    margin: 0 0 8px 0;
+    font-size: 40px;
+}
+.overlay p {
+    margin: 0;
+    font-size: 18px;
+}
+
+/* ===== 3. Profile card ===== */
+.card {
+    width: 300px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+.card-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;                /* round image */
+    object-fit: cover;
+    border: 4px solid #f39c12;
+}
+.card h3 {
+    margin: 12px 0 4px 0;
+}
+.card-title {
+    color: #7f8c8d;
+    font-style: italic;
+    margin-top: 0;
+}
+.social a {
+    display: inline-block;
+    margin: 0 4px;
+    padding: 4px 10px;
+    border: 1px solid #12263f;
+    border-radius: 15px;
+    color: #12263f;
+    text-decoration: none;
+    font-size: 14px;
+}
+.social a:hover {
+    background-color: #12263f;
+    color: white;
+}
+.button {                              /* Contact button */
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 24px;
+    background-color: #f39c12;
+    color: #12263f;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 4px;
+}
+.button:hover {
+    background-color: #d68910;
+}
+
+/* ===== 4. Form on image ===== */
+.join {
+    background-image: url("join-bg.jpg");   /* sign-up form is placed over this image */
+    background-size: cover;
+    background-position: center;
+    padding: 50px 30px;
+}
+.form-box {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 20px 25px;
+    background-color: rgba(255, 255, 255, 0.92);
+    border-radius: 10px;
+}
+.form-box h2 {
+    margin-top: 0;
+}
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+input,
+select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 9px;
+    margin-top: 4px;
+    font-size: 15px;
+}
+form button {
+    margin-top: 18px;
+    width: 100%;
+    padding: 11px;
+    background-color: #12263f;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+}
+form button:hover {
+    background-color: #1f4068;
+}
+
+/* ===== 5. Progress bar ===== */
+.progress-container {
+    background: #dfe6e9;
+    height: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.progress-bar {
+    background: #f39c12;
+    height: 100%;
+    width: 0;
+    transition: width 0.3s;
+}
+.progress-bar.complete {               /* green when the form is complete */
+    background: #27ae60;
+}
+.percent {
+    margin: 6px 0 0 0;
+    font-weight: bold;
+}
+.ready {
+    min-height: 20px;                  /* keeps the space so the form does not jump */
+    margin: 4px 0 0 0;
+    color: #27ae60;
+    font-weight: bold;
+}
+
+/* ===== Footer ===== */
+footer {
+    background-color: #12263f;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+footer p {
+    margin: 0;
+}
+
+/* ===== Screens narrower than 768px ===== */
+@media (max-width: 768px) {
+    /* Side navigation becomes a bar at the top so it does not cover the content */
+    .sidenav {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding-top: 0;
+    }
+    .sidenav a {
+        display: inline-block;
+    }
+    .page {
+        margin-left: 0;
+    }
+    section {
+        padding: 20px 15px;
+    }
+    .overlay {
+        width: 80%;
+        padding: 15px;
+        box-sizing: border-box;
+    }
+    .overlay h1 {
+        font-size: 28px;
+    }
+    /* Form fills the screen and uses larger text so it stays readable */
+    .join {
+        padding: 25px 10px;
+    }
+    .form-box {
+        padding: 15px;
+    }
+    input,
+    select,
+    form button {
+        font-size: 18px;
+        padding: 12px;
+    }
+}

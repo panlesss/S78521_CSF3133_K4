@@ -1,0 +1,145 @@
+/* ===== General page styles ===== */
+html {
+    scroll-behavior: smooth;           /* smooth scrolling when a nav link is clicked */
+}
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    color: #2c3e50;
+}
+
+/* ===== Side navigation: fixed on the left ===== */
+.sidenav {
+    position: fixed;                   /* stays in place while the page scrolls */
+    top: 0;
+    left: 0;
+    width: 170px;
+    height: 100%;
+    background-color: #1b5e20;
+    padding-top: 20px;
+    z-index: 10;
+}
+.sidenav a {
+    display: block;
+    padding: 12px 20px;
+    color: white;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+.sidenav a:hover {                     /* hover effect */
+    background-color: #66bb6a;
+    color: #1b1b1b;
+}
+
+/* ===== Page wrapper: left margin equals the nav width so nothing is covered ===== */
+.page {
+    margin-left: 170px;
+}
+section {
+    padding: 15px 20px;
+}
+
+/* ===== Banner with transparent text ===== */
+.banner {
+    position: relative;                /* fix: the title is positioned inside the banner */
+}
+.banner img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+.banner-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);  /* centres the text on the image */
+    color: white;
+    padding: 10px 20px;
+    background-color: rgba(0, 0, 0, 0.5);   /* fix: semi-transparent background */
+    margin: 0;
+    text-align: center;
+}
+
+/* ===== Slideshow ===== */
+.slide {
+    display: none;                     /* JavaScript shows one slide at a time */
+}
+.slide img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+/* ===== Progress bar ===== */
+.progress-container {
+    background: #e0e0e0;
+    height: 20px;
+}
+.progress-bar {
+    background: #4caf50;
+    height: 100%;
+    width: 0;
+    transition: width 0.3s;
+}
+.percent {
+    font-weight: bold;
+    margin: 8px 0;
+}
+.full-message {
+    color: #c0392b;
+    font-weight: bold;
+    min-height: 20px;                  /* keeps the space so the page does not jump */
+    margin: 0 0 8px 0;
+}
+
+/* ===== Buttons ===== */
+button {
+    padding: 8px 16px;
+    background-color: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+button:hover {
+    background-color: #1b5e20;
+}
+button:disabled {                      /* Join button after registration is full */
+    background-color: #9e9e9e;
+    cursor: not-allowed;
+}
+
+/* ===== FAQ (collapsible) ===== */
+.collapsible {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin-top: 8px;
+    background-color: #455a64;
+}
+.collapsible:hover {
+    background-color: #263238;
+}
+.content {
+    display: none;                     /* hidden until the question is clicked */
+    padding: 10px;
+    background: #f1f1f1;
+}
+
+/* ===== Small screens: the side navigation becomes a bar at the top ===== */
+@media (max-width: 768px) {
+    .sidenav {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding-top: 0;
+    }
+    .sidenav a {
+        display: inline-block;
+    }
+    .page {
+        margin-left: 0;
+    }
+}
