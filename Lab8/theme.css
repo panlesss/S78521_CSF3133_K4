@@ -1,205 +1,149 @@
 /* ==========================================================
-   Pantai Permai Resort - theme.css
+   TechZone Gadget Store - theme.css
    Loaded AFTER Bootstrap so that these rules override it.
    ========================================================== */
 
-/* ===== 1. Theme variables: Bootstrap and brand colours ===== */
+/* ===== 1. Theme variables (fixed: ":root" selector, semicolons, bs-primary-rgb added) ===== */
 :root {
-    /* Our own brand variables (colour codes from the lab sheet) */
-    --brand: #0E7490;                  /* sea teal */
-    --brand-dark: #0B3C49;             /* navbar, footer, headings */
-    --brand-sand: #FDF6E7;             /* sand background */
-    --brand-accent: #F2B544;           /* buttons and underline */
-    --font-heading: "Playfair Display", Georgia, serif;
+    --bs-primary: #6D28D9;
+    --bs-primary-rgb: 109, 40, 217;
+    --bs-body-font-family: "Inter", Arial, sans-serif;
+    --bs-body-color: #1F1B3A;
+    --bs-body-color-rgb: 31, 27, 58;
+    --bs-link-color: #6D28D9;
+    --bs-link-color-rgb: 109, 40, 217;
+    --bs-link-hover-color: #4C1D95;
+    --bs-link-hover-color-rgb: 76, 29, 149;
+    --bs-heading-color: #1E1B4B;
 
-    /* Bootstrap variables that we override */
-    --bs-primary: #0E7490;
-    --bs-primary-rgb: 14, 116, 144;
-    --bs-body-font-family: "Inter", "Segoe UI", Arial, sans-serif;
-    --bs-body-color: #22333B;
-    --bs-body-color-rgb: 34, 51, 59;
-    --bs-link-color: #0E7490;
-    --bs-link-color-rgb: 14, 116, 144;
-    --bs-link-hover-color: #0B3C49;
-    --bs-link-hover-color-rgb: 11, 60, 73;
-    --bs-heading-color: #0B3C49;
+    /* Our own variables */
+    --brand-dark: #1E1B4B;
+    --brand-accent: #FBBF24;
+    --font-heading: "Montserrat", Arial, sans-serif;
 }
 
-/* ===== 2. Typography: Google Font for the headings ===== */
+/* ===== 2. Typography: second Google Font for the headings, line-height 1.6 for paragraphs ===== */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6,
-.h1,
-.h2,
-.h3,
-.h4,
 .h5,
-.h6,
-.display-3,
-.display-4,
 .navbar-brand {
     font-family: var(--font-heading);
 }
-
-/* Section titles with a small accent line under them */
+p {
+    line-height: 1.6;
+}
 .section-title::after {
     content: "";
     display: block;
-    width: 48px;
+    width: 56px;
     height: 3px;
-    margin: 0.5rem auto 0;
-    background-color: var(--brand-accent);
-}
-.section-title.text-start::after {
-    margin-left: 0;
+    margin-top: 0.4rem;
+    background-color: var(--brand-accent);   /* accent line under the section titles */
 }
 
-/* ===== 3. Navigation bar ===== */
+/* ===== 3. Primary button: Bootstrap's buttons use their own variables, so they are overridden here ===== */
+.btn-primary {
+    --bs-btn-bg: #6D28D9;
+    --bs-btn-border-color: #6D28D9;
+    --bs-btn-hover-bg: #5B21B6;
+    --bs-btn-hover-border-color: #5B21B6;
+    --bs-btn-active-bg: #4C1D95;
+    --bs-btn-active-border-color: #4C1D95;
+    --bs-btn-disabled-bg: #6D28D9;
+    --bs-btn-disabled-border-color: #6D28D9;
+    --bs-btn-focus-shadow-rgb: 109, 40, 217;
+}
+
+/* ===== 4. Branded button class: .btn-accent (yellow "Add to Cart" and "Cart" buttons) ===== */
+.btn-accent {
+    --bs-btn-color: #1E1B4B;
+    --bs-btn-bg: #FBBF24;
+    --bs-btn-border-color: #FBBF24;
+    --bs-btn-hover-color: #1E1B4B;
+    --bs-btn-hover-bg: #F59E0B;
+    --bs-btn-hover-border-color: #F59E0B;
+    --bs-btn-active-color: #1E1B4B;
+    --bs-btn-active-bg: #D97706;
+    --bs-btn-active-border-color: #D97706;
+    --bs-btn-focus-shadow-rgb: 251, 191, 36;
+    --bs-btn-font-weight: 600;
+}
+
+/* ===== 5. Navigation bar ===== */
 .navbar {
-    background-color: var(--brand);
+    background-color: var(--bs-primary);
     --bs-navbar-color: rgba(255, 255, 255, 0.85);
     --bs-navbar-hover-color: #ffffff;
-    --bs-navbar-active-color: #F2B544;   /* active link in the accent colour */
+    --bs-navbar-active-color: #FBBF24;       /* the .active link has a different colour */
+}
+.navbar-brand {
+    font-size: 1.4rem;
+    text-align: center;                      /* fixed: "centre" is not a valid value */
 }
 .navbar .nav-link.active {
     border-bottom: 2px solid var(--brand-accent);
 }
 
-/* ===== 4. Branded button: .btn-brand (accent colour, built on Bootstrap's button variables) ===== */
-.btn-brand {
-    --bs-btn-color: #22333B;
-    --bs-btn-bg: #F2B544;
-    --bs-btn-border-color: #F2B544;
-    --bs-btn-hover-color: #22333B;
-    --bs-btn-hover-bg: #E0A22F;
-    --bs-btn-hover-border-color: #D89A28;
-    --bs-btn-focus-shadow-rgb: 242, 181, 68;
-    --bs-btn-active-color: #22333B;
-    --bs-btn-active-bg: #D89A28;
-    --bs-btn-active-border-color: #C98F24;
-    --bs-btn-disabled-color: #22333B;
-    --bs-btn-disabled-bg: #F2B544;
-    --bs-btn-disabled-border-color: #F2B544;
-    --bs-btn-font-weight: 600;
-}
-
-/* ===== 5. Hero carousel: every slide has a background that covers the whole area ===== */
-.hero-slide {
-    display: flex;                     /* centres the text; kept on an inner box so Bootstrap can still hide the slides */
-    align-items: center;
-    justify-content: center;
-    min-height: 460px;
-    padding: 3rem 3.5rem 4rem;
-    color: #ffffff;
+/* ===== 6. Header: gradient background that covers the whole area, white text ===== */
+.hero {
+    background-image: linear-gradient(135deg, #2E1065 0%, #6D28D9 100%);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
 }
-.hero-1 {
-    background-image: linear-gradient(135deg, #0E7490 0%, #0B3C49 100%);
-}
-.hero-2 {
-    background-image: linear-gradient(135deg, #0B3C49 0%, #0E7490 60%, #F2B544 140%);
-}
-.hero-3 {
-    background-image: linear-gradient(135deg, #155E75 0%, #0E7490 50%, #67B7C9 100%);
-}
-.hero-slide h1,
-.hero-slide h2,
-.hero-slide p {
+.hero h1,
+.hero p {
     color: #ffffff;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);   /* dark shadow keeps the white text readable */
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);   /* keeps the white text readable */
 }
 
-/* ===== 6. About section and sand background ===== */
-.bg-sand {
-    background-color: var(--brand-sand);
-}
-
-/* ===== 7. Room cards ===== */
-.room-card {
-    border: 1px solid #e6dcc6;
-    border-radius: 0.5rem;
+/* ===== 7. Product cards ===== */
+.card {
+    margin-bottom: 20px;                     /* fixed: semicolon added */
+    border-radius: 10px;
     overflow: hidden;
     transition: transform 0.2s, box-shadow 0.2s;
 }
-.room-card:hover {
+.card:hover {                                /* fixed: ":hovered" is not a pseudo-class */
     transform: translateY(-4px);
-    box-shadow: 0 8px 18px rgba(11, 60, 73, 0.18);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
 }
-.room-card.featured {
-    border: 2px solid var(--brand);    /* the most popular room is outlined */
-}
-.room-card .card-footer {
-    background-color: #ffffff;
-}
-.room-card .price {
-    color: var(--brand-dark);
-}
-/* Picture area of each card: a gradient used instead of a photograph */
-.room-img {
-    height: 140px;
+.product-img {                               /* picture area of each card: a gradient instead of a photo */
+    height: 150px;
     background-size: cover;
     background-position: center;
 }
-.room-img-1 {
-    background-image: linear-gradient(135deg, #7DC4D4 0%, #0E7490 100%);
+.product-img-1 {
+    background-image: linear-gradient(135deg, #C4B5FD 0%, #6D28D9 100%);
 }
-.room-img-2 {
-    background-image: linear-gradient(135deg, #F2B544 0%, #0E7490 100%);
+.product-img-2 {
+    background-image: linear-gradient(135deg, #FBBF24 0%, #6D28D9 100%);
 }
-.room-img-3 {
-    background-image: linear-gradient(135deg, #BFE3EA 0%, #0B3C49 100%);
+.product-img-3 {
+    background-image: linear-gradient(135deg, #A5B4FC 0%, #1E1B4B 100%);
 }
-
-/* ===== 8. Accordion colours ===== */
-.accordion {
-    --bs-accordion-active-bg: #E3F1F5;
-    --bs-accordion-active-color: #0B3C49;
-    --bs-accordion-btn-focus-border-color: #0E7490;
-    --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgba(14, 116, 144, 0.25);
+.price {
+    color: var(--bs-primary);
+    font-weight: 600;
 }
 
-/* ===== 9. Form: brand colours for focus and checked states ===== */
-.form-control:focus,
-.form-select:focus {
-    border-color: #0E7490;
-    box-shadow: 0 0 0 0.25rem rgba(14, 116, 144, 0.25);
+/* ===== 8. Contact section and form focus colour ===== */
+.bg-lilac {
+    background-color: #F3F0FF;
 }
-.form-check-input:checked {
-    background-color: #0E7490;
-    border-color: #0E7490;
-}
-.form-check-input:focus {
-    border-color: #0E7490;
-    box-shadow: 0 0 0 0.25rem rgba(14, 116, 144, 0.25);
+.form-control:focus {
+    border-color: #6D28D9;
+    box-shadow: 0 0 0 0.25rem rgba(109, 40, 217, 0.25);
 }
 
-/* ===== 10. Footer ===== */
-.site-footer {
-    background-color: var(--brand-dark);
-    color: #ffffff;
-}
-.site-footer a {
-    color: #ffffff;
-}
-.site-footer a:hover {
-    color: var(--brand-accent);
-}
-.site-footer h2 {
-    color: var(--brand-accent);
-}
-.site-footer hr {
-    border-color: #ffffff;
-}
-
-/* ===== 11. Small screens: smaller hero so the text fits a phone ===== */
-@media (max-width: 575.98px) {
-    .hero-slide {
-        min-height: 380px;
-        padding: 2.5rem 3rem 4rem;
-    }
+/* ===== 9. Footer ===== */
+footer {
+    background-color: #212529;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
 }
