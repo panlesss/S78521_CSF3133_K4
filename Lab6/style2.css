@@ -1,0 +1,67 @@
+/* ===== General page styles ===== */
+body {
+	font-family: Arial, sans-serif;
+	background-color: #f4f6f8;
+	color: #2c3e50;
+	margin: 15px;
+}
+h2 {
+	color: #1b4f72;
+}
+
+/* ===== Form card ===== */
+form {
+	background-color: white;
+	border: 1px solid #d5dbdb;
+	border-radius: 6px;
+	padding: 15px;
+	max-width: 300px;
+}
+input[type="text"] {
+	width: 90%;
+	padding: 6px;
+	margin-bottom: 10px;
+}
+
+/* ===== Buttons with hover effect ===== */
+button {
+	padding: 8px 14px;
+	background-color: #2e86c1;
+	color: white;
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+}
+button:hover {
+	background-color: #1b4f72;
+}
+
+/* ===== Result text ===== */
+#result,
+#checkedOn {
+	font-weight: bold;
+	margin: 10px 0 0 0;
+}
+#checkedOn {
+	color: green;
+	margin-bottom: 12px;
+}
+
+/* ===== Grade table ===== */
+table {
+	border-collapse: collapse;
+	margin-top: 12px;
+}
+th,
+td {
+	border: 1px solid #d5dbdb;
+	padding: 8px 20px;
+	text-align: center;
+}
+th {
+	background-color: #1b4f72;
+	color: white;
+}
+tr:hover td {
+	background-color: #eaf2f8;
+}
