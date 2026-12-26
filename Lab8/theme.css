@@ -1,0 +1,205 @@
+/* ==========================================================
+   Pantai Permai Resort - theme.css
+   Loaded AFTER Bootstrap so that these rules override it.
+   ========================================================== */
+
+/* ===== 1. Theme variables: Bootstrap and brand colours ===== */
+:root {
+    /* Our own brand variables (colour codes from the lab sheet) */
+    --brand: #0E7490;                  /* sea teal */
+    --brand-dark: #0B3C49;             /* navbar, footer, headings */
+    --brand-sand: #FDF6E7;             /* sand background */
+    --brand-accent: #F2B544;           /* buttons and underline */
+    --font-heading: "Playfair Display", Georgia, serif;
+
+    /* Bootstrap variables that we override */
+    --bs-primary: #0E7490;
+    --bs-primary-rgb: 14, 116, 144;
+    --bs-body-font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    --bs-body-color: #22333B;
+    --bs-body-color-rgb: 34, 51, 59;
+    --bs-link-color: #0E7490;
+    --bs-link-color-rgb: 14, 116, 144;
+    --bs-link-hover-color: #0B3C49;
+    --bs-link-hover-color-rgb: 11, 60, 73;
+    --bs-heading-color: #0B3C49;
+}
+
+/* ===== 2. Typography: Google Font for the headings ===== */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6,
+.display-3,
+.display-4,
+.navbar-brand {
+    font-family: var(--font-heading);
+}
+
+/* Section titles with a small accent line under them */
+.section-title::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 3px;
+    margin: 0.5rem auto 0;
+    background-color: var(--brand-accent);
+}
+.section-title.text-start::after {
+    margin-left: 0;
+}
+
+/* ===== 3. Navigation bar ===== */
+.navbar {
+    background-color: var(--brand);
+    --bs-navbar-color: rgba(255, 255, 255, 0.85);
+    --bs-navbar-hover-color: #ffffff;
+    --bs-navbar-active-color: #F2B544;   /* active link in the accent colour */
+}
+.navbar .nav-link.active {
+    border-bottom: 2px solid var(--brand-accent);
+}
+
+/* ===== 4. Branded button: .btn-brand (accent colour, built on Bootstrap's button variables) ===== */
+.btn-brand {
+    --bs-btn-color: #22333B;
+    --bs-btn-bg: #F2B544;
+    --bs-btn-border-color: #F2B544;
+    --bs-btn-hover-color: #22333B;
+    --bs-btn-hover-bg: #E0A22F;
+    --bs-btn-hover-border-color: #D89A28;
+    --bs-btn-focus-shadow-rgb: 242, 181, 68;
+    --bs-btn-active-color: #22333B;
+    --bs-btn-active-bg: #D89A28;
+    --bs-btn-active-border-color: #C98F24;
+    --bs-btn-disabled-color: #22333B;
+    --bs-btn-disabled-bg: #F2B544;
+    --bs-btn-disabled-border-color: #F2B544;
+    --bs-btn-font-weight: 600;
+}
+
+/* ===== 5. Hero carousel: every slide has a background that covers the whole area ===== */
+.hero-slide {
+    display: flex;                     /* centres the text; kept on an inner box so Bootstrap can still hide the slides */
+    align-items: center;
+    justify-content: center;
+    min-height: 460px;
+    padding: 3rem 3.5rem 4rem;
+    color: #ffffff;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.hero-1 {
+    background-image: linear-gradient(135deg, #0E7490 0%, #0B3C49 100%);
+}
+.hero-2 {
+    background-image: linear-gradient(135deg, #0B3C49 0%, #0E7490 60%, #F2B544 140%);
+}
+.hero-3 {
+    background-image: linear-gradient(135deg, #155E75 0%, #0E7490 50%, #67B7C9 100%);
+}
+.hero-slide h1,
+.hero-slide h2,
+.hero-slide p {
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);   /* dark shadow keeps the white text readable */
+}
+
+/* ===== 6. About section and sand background ===== */
+.bg-sand {
+    background-color: var(--brand-sand);
+}
+
+/* ===== 7. Room cards ===== */
+.room-card {
+    border: 1px solid #e6dcc6;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.room-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(11, 60, 73, 0.18);
+}
+.room-card.featured {
+    border: 2px solid var(--brand);    /* the most popular room is outlined */
+}
+.room-card .card-footer {
+    background-color: #ffffff;
+}
+.room-card .price {
+    color: var(--brand-dark);
+}
+/* Picture area of each card: a gradient used instead of a photograph */
+.room-img {
+    height: 140px;
+    background-size: cover;
+    background-position: center;
+}
+.room-img-1 {
+    background-image: linear-gradient(135deg, #7DC4D4 0%, #0E7490 100%);
+}
+.room-img-2 {
+    background-image: linear-gradient(135deg, #F2B544 0%, #0E7490 100%);
+}
+.room-img-3 {
+    background-image: linear-gradient(135deg, #BFE3EA 0%, #0B3C49 100%);
+}
+
+/* ===== 8. Accordion colours ===== */
+.accordion {
+    --bs-accordion-active-bg: #E3F1F5;
+    --bs-accordion-active-color: #0B3C49;
+    --bs-accordion-btn-focus-border-color: #0E7490;
+    --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgba(14, 116, 144, 0.25);
+}
+
+/* ===== 9. Form: brand colours for focus and checked states ===== */
+.form-control:focus,
+.form-select:focus {
+    border-color: #0E7490;
+    box-shadow: 0 0 0 0.25rem rgba(14, 116, 144, 0.25);
+}
+.form-check-input:checked {
+    background-color: #0E7490;
+    border-color: #0E7490;
+}
+.form-check-input:focus {
+    border-color: #0E7490;
+    box-shadow: 0 0 0 0.25rem rgba(14, 116, 144, 0.25);
+}
+
+/* ===== 10. Footer ===== */
+.site-footer {
+    background-color: var(--brand-dark);
+    color: #ffffff;
+}
+.site-footer a {
+    color: #ffffff;
+}
+.site-footer a:hover {
+    color: var(--brand-accent);
+}
+.site-footer h2 {
+    color: var(--brand-accent);
+}
+.site-footer hr {
+    border-color: #ffffff;
+}
+
+/* ===== 11. Small screens: smaller hero so the text fits a phone ===== */
+@media (max-width: 575.98px) {
+    .hero-slide {
+        min-height: 380px;
+        padding: 2.5rem 3rem 4rem;
+    }
+}
